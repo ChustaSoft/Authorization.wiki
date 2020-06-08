@@ -24,6 +24,7 @@ If the project doesn't requiere any additional functionality or information stor
   - _Task<bool> CreateAsync(User user, string password)_
 - **IRoleService**
   - _Task<TRole> Get(Guid roleId)_
+  - _Task<bool> CreateAsync(string roleName)_
 
 ### Steps for configuring the tool
 
