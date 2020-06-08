@@ -15,7 +15,13 @@ There are two different ways to use it, the default one, and the custom:
 ## Default implementation
 If the project doesn't requiere any additional functionality or information stored in the context provided by the Authorization tool, it is possible to use the default implementation provided internally by the tool. As a level services, the tool can provide of the different services:
 - ISessionService
-- 
+  - Task<Session> AuthenticateAsync(Credentials credentials)
+  - Task<Session> RegisterAsync(Credentials credentials)
+- IUserService
+  - `Task<User> GetAsync(Guid userId)`
+  - `Task<TUser> GetByUsername(string username, string password)`
+  - `Task<TUser> GetByEmail(string email, string password)`
+  - `Task<bool> CreateAsync(User user, string password)`
 
 
 ## Custom extended implementation
