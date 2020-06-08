@@ -13,5 +13,9 @@ With the version 2.0, the tool is now compatible with .NET Core 3.1, and is divi
 There are two different ways to use it, the default one, and the custom:
 
 ## Default implementation
+If the project doesn't requiere any additional functionality or information stored in the context provided by the Authorization tool, it is possible to use the default implementation provided internally by the tool. As a level services, the tool can provide of the different services:
+- ISessionService
+- 
+
 
 ## Custom extended implementation
