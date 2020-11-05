@@ -12,3 +12,40 @@ From version 3.0, the tool grown up, having a decoupled SqlServer package, an Ab
 * [NuGet] ChustaSoft.Tools.Authorization.Abstractions: Core abstractions package non dependant on infrastructure
 * [NuGet] ChustaSoft.Tools.Authorization.SqlServer: Package containing EFCore with Identity implementation for SqlServer, and the cofiguration Extension Methods
 * [npm] @chustasoft/cs-authorization-connector: npm package for frontend packages, developed in TypeScript, providing the required services for consuming the API
+
+
+
+## Understanding the tool
+There are two different ways to use it, the default one, and the custom:
+
+### Default implementation
+If the project doesn't requiere any additional functionality or information stored in the context provided by the Authorization tool, it is possible to use the default implementation provided internally by the tool. As a level services, the tool can provide of the different services. All this functionalities are using internal base User and Role:
+
+
+- **ISessionService**
+  - _Task<Session> AuthenticateAsync(Credentials credentials)_
+  - _Task<Session> RegisterAsync(Credentials credentials)_
+- **IProviderService**
+  - _AuthenticationProperties GetExternalProperties(string provider, string loginCallbackUrl)_
+
+- **IUserService**
+  - _Task<User> GetAsync(Guid userId)_
+  - _Task<User> GetAsync(string username, string password)_
+  - _Task<User> SignByUsername(string username, string password)_
+  - _Task<User> SignByEmail(string email, string password)_
+  - _Task<User> SignByPhone(string phone, string password)_
+  - _Task<User> ConfirmEmail(string email, string token)_
+  - _Task<User> ConfirmPhone(string phone, string token)_
+  - _Task<bool> CreateAsync(User user, string password)_
+  - _Task<bool> UpdateAsync(TUser user)_
+  - _Task<bool> ExistAsync(string userEmail)_
+- **IRoleService**
+  - _Task<Role> Get(Guid roleId)_
+  - _Task<bool> ExistAsync(string roleName)_
+  - _Task<bool> SaveAsync(string roleName)_
+
+### Custom extended implementation
+
+Just Take into account that, User and Role, are the parent one types for the project, default services are managing directly this one, but, for custom implementations defining custom User or Role is managed here returning and receiving the custom ones instead of the parent User/Role objects.
+ **IUserService<TUser> where TUser : User**
+ **IRoleService<TRole> where TRole : Role**
