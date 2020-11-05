@@ -47,5 +47,5 @@ If the project doesn't requiere any additional functionality or information stor
 ### Custom extended implementation
 
 Just Take into account that, User and Role, are the parent one types for the project, default services are managing directly this one, but, for custom implementations defining custom User or Role is managed here returning and receiving the custom ones instead of the parent User/Role objects.
- **IUserService<TUser> where TUser : User**
- **IRoleService<TRole> where TRole : Role**
+* **IUserService<TUser> where TUser : User**
+* **IRoleService<TRole> where TRole : Role**
