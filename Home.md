@@ -22,13 +22,13 @@ There are two different ways to use it, the default one, and the custom:
 If the project doesn't requiere any additional functionality or information stored in the context provided by the Authorization tool, it is possible to use the default implementation provided internally by the tool. As a level services, the tool can provide of the different services. All this functionalities are using internal base User and Role:
 
 
-- **ISessionService**
+- **[ISessionService](https://github.com/ChustaSoft/Authorization/blob/master/NuGet/ChustaSoft.Tools.Authorization/Contracts/ISessionService.cs)**
   - _Task<Session> AuthenticateAsync(Credentials credentials)_
   - _Task<Session> RegisterAsync(Credentials credentials)_
-- **IProviderService**
+- **[IProviderService](https://github.com/ChustaSoft/Authorization/blob/master/NuGet/ChustaSoft.Tools.Authorization/Contracts/IProviderService.cs)**
   - _AuthenticationProperties GetExternalProperties(string provider, string loginCallbackUrl)_
 
-- **IUserService**
+- **[IUserService](https://github.com/ChustaSoft/Authorization/blob/master/NuGet/ChustaSoft.Tools.Authorization.Abstractions/Contracts/IUserService.cs)**
   - _Task<User> GetAsync(Guid userId)_
   - _Task<User> GetAsync(string username, string password)_
   - _Task<User> SignByUsername(string username, string password)_
@@ -39,7 +39,7 @@ If the project doesn't requiere any additional functionality or information stor
   - _Task<bool> CreateAsync(User user, string password)_
   - _Task<bool> UpdateAsync(TUser user)_
   - _Task<bool> ExistAsync(string userEmail)_
-- **IRoleService**
+- **[IRoleService](https://github.com/ChustaSoft/Authorization/blob/master/NuGet/ChustaSoft.Tools.Authorization.Abstractions/Contracts/IRoleService.cs)**
   - _Task<Role> Get(Guid roleId)_
   - _Task<bool> ExistAsync(string roleName)_
   - _Task<bool> SaveAsync(string roleName)_
